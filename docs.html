@@ -1,0 +1,428 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Perfumerie - Catálogo de Fragancias</title>
+    <style>
+        /* Reset básico */
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+        }
+
+        body {
+            font-family: 'Arial', 'Helvetica Neue', sans-serif;
+            background-color: #FFFFFF;
+            color: #000000;
+            line-height: 1.6;
+        }
+
+        /* Header */
+        header {
+            background-color: #FFFFFF;
+            padding: 20px;
+            border-bottom: 1px solid #EEEEEE;
+            position: fixed;
+            top: 0;
+            width: 100%;
+            z-index: 1000;
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+        }
+
+        header h1 {
+            font-size: 24px;
+            font-weight: bold;
+            color: #000000;
+        }
+
+        nav ul {
+            list-style: none;
+            display: flex;
+            gap: 20px;
+        }
+
+        nav a {
+            text-decoration: none;
+            font-size: 14px;
+            font-weight: 600;
+            color: #333333;
+            transition: color 0.3s;
+        }
+
+        nav a:hover {
+            color: #D4AF37;
+            text-decoration: underline;
+        }
+
+        /* Botones rápidos */
+        .quick-buttons {
+            position: fixed;
+            bottom: 20px;
+            right: 20px;
+            display: flex;
+            flex-direction: column;
+            gap: 10px;
+        }
+
+        .quick-buttons button {
+            background-color: #D4AF37;
+            color: #FFFFFF;
+            border: none;
+            padding: 10px 15px;
+            border-radius: 5px;
+            cursor: pointer;
+            font-size: 14px;
+            font-weight: bold;
+            transition: background-color 0.3s;
+        }
+
+        .quick-buttons button:hover {
+            background-color: #B8860B;
+        }
+
+        /* Main content */
+        main {
+            margin-top: 100px;
+            padding: 20px;
+        }
+
+        section {
+            margin-bottom: 40px;
+        }
+
+        h2 {
+            font-size: 24px;
+            font-weight: bold;
+            color: #000000;
+            margin-bottom: 20px;
+            text-align: center;
+        }
+
+        /* Product grid */
+        .product-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(250px, 1fr));
+            gap: 20px;
+            justify-items: center;
+        }
+
+        .product-card {
+            background-color: #FFFFFF;
+            border: 1px solid #EEEEEE;
+            border-radius: 5px;
+            padding: 20px;
+            text-align: center;
+            box-shadow: 0 2px 5px rgba(0, 0, 0, 0.1);
+            transition: box-shadow 0.3s;
+        }
+
+        .product-card:hover {
+            box-shadow: 0 4px 10px rgba(0, 0, 0, 0.2);
+        }
+
+        .product-card img {
+            max-width: 100%;
+            height: 200px;
+            object-fit: cover;
+            margin-bottom: 15px;
+        }
+
+        .product-name {
+            font-size: 16px;
+            font-weight: normal;
+            color: #333333;
+            margin-bottom: 5px;
+        }
+
+        .product-price {
+            font-size: 20px;
+            font-weight: bold;
+            color: #000000;
+            margin-bottom: 10px;
+        }
+
+        .product-card button {
+            background-color: #D4AF37;
+            color: #FFFFFF;
+            border: none;
+            padding: 10px 15px;
+            border-radius: 5px;
+            cursor: pointer;
+            font-size: 14px;
+            font-weight: bold;
+            transition: background-color 0.3s;
+        }
+
+        .product-card button:hover {
+            background-color: #B8860B;
+        }
+
+        /* Contact section */
+        #contact {
+            background-color: #F9F9F9;
+            padding: 40px 20px;
+            text-align: center;
+        }
+
+        #contact h2 {
+            margin-bottom: 20px;
+        }
+
+        #contact a {
+            display: inline-block;
+            margin: 0 10px;
+            padding: 10px 20px;
+            background-color: #007BFF;
+            color: #FFFFFF;
+            text-decoration: none;
+            border-radius: 5px;
+            font-size: 14px;
+            font-weight: bold;
+            transition: background-color 0.3s;
+        }
+
+        #contact a:hover {
+            background-color: #0056B3;
+        }
+
+        /* Order form */
+        #order-form {
+            background-color: #F9F9F9;
+            padding: 40px 20px;
+            max-width: 600px;
+            margin: 0 auto;
+        }
+
+        #order-form h2 {
+            text-align: center;
+            margin-bottom: 20px;
+        }
+
+        form {
+            display: flex;
+            flex-direction: column;
+            gap: 15px;
+        }
+
+        label {
+            font-size: 14px;
+            font-weight: bold;
+            color: #333333;
+        }
+
+        input, select, textarea {
+            padding: 10px;
+            border: 1px solid #EEEEEE;
+            border-radius: 5px;
+            font-size: 14px;
+        }
+
+        button[type="submit"] {
+            background-color: #D4AF37;
+            color: #FFFFFF;
+            border: none;
+            padding: 15px;
+            border-radius: 5px;
+            cursor: pointer;
+            font-size: 16px;
+            font-weight: bold;
+            transition: background-color 0.3s;
+        }
+
+        button[type="submit"]:hover {
+            background-color: #B8860B;
+        }
+    </style>
+</head>
+<body>
+    <header>
+        <h1>Perfumerie</h1>
+        <nav>
+            <ul>
+                <li><a href="#masculine">Masculinas</a></li>
+                <li><a href="#feminine">Femeninas</a></li>
+                <li><a href="#contact">Contacto</a></li>
+                <li><a href="#order-form">Pedidos</a></li>
+            </ul>
+        </nav>
+    </header>
+
+    <main>
+        <section id="masculine">
+            <h2>Fragancias Masculinas</h2>
+            <div class="product-grid">
+                <div class="product-card">
+                    <img src="https://postimg.cc/GHxr8dyL" alt="Pure XS Hom">
+                    <div class="product-name">Pure XS Hom</div>
+                    <div class="product-price">$32.999</div>
+                    <button onclick="addToOrder('Pure XS Hom', 32999)">Agregar al Pedido</button>
+                </div>
+                <div class="product-card">
+                    <img src="https://postimg.cc/k2jmsssF" alt="Scandal Hom">
+                    <div class="product-name">Scandal Hom</div>
+                    <div class="product-price">$36.999</div>
+                    <button onclick="addToOrder('Scandal Hom', 36999)">Agregar al Pedido</button>
+                </div>
+                <div class="product-card">
+                    <img src="https://postimg.cc/Xpk3G4ym" alt="212 Heroes Hom">
+                    <div class="product-name">212 Heroes Hom</div>
+                    <div class="product-price">$37.999</div>
+                    <button onclick="addToOrder('212 Heroes Hom', 37999)">Agregar al Pedido</button>
+                </div>
+                <div class="product-card">
+                    <img src="https://postimg.cc/qzx0h43T" alt="Rabbane Phantom">
+                    <div class="product-name">Rabbane Phantom</div>
+                    <div class="product-price">$33.999</div>
+                    <button onclick="addToOrder('Rabbane Phantom', 33999)">Agregar al Pedido</button>
+                </div>
+                <div class="product-card">
+                    <img src="https://postimg.cc/CRvg777r" alt="Sauvage">
+                    <div class="product-name">Sauvage</div>
+                    <div class="product-price">$38.999</div>
+                    <button onclick="addToOrder('Sauvage', 38999)">Agregar al Pedido</button>
+                </div>
+                <div class="product-card">
+                    <img src="https://postimg.cc/p9pt6j1L" alt="Invictus Victory">
+                    <div class="product-name">Invictus Victory</div>
+                    <div class="product-price">$36.999</div>
+                    <button onclick="addToOrder('Invictus Victory', 36999)">Agregar al Pedido</button>
+                </div>
+                <div class="product-card">
+                    <img src="https://postimg.cc/1g2ZhzLD" alt="Versace Eros">
+                    <div class="product-name">Versace Eros</div>
+                    <div class="product-price">$36.999</div>
+                    <button onclick="addToOrder('Versace Eros', 36999)">Agregar al Pedido</button>
+                </div>
+                <div class="product-card">
+                    <img src="https://postimg.cc/kVBdpShr" alt="Kenzo Hom">
+                    <div class="product-name">Kenzo Hom</div>
+                    <div class="product-price">$33.999</div>
+                    <button onclick="addToOrder('Kenzo Hom', 33999)">Agregar al Pedido</button>
+                </div>
+                <div class="product-card">
+                    <img src="https://postimg.cc/mhMT4QZr" alt="One Million">
+                    <div class="product-name">One Million</div>
+                    <div class="product-price">$31.999</div>
+                    <button onclick="addToOrder('One Million', 31999)">Agregar al Pedido</button>
+                </div>
+            </div>
+        </section>
+
+        <section id="feminine">
+            <h2>Fragancias Femeninas</h2>
+            <div class="product-grid">
+                <div class="product-card">
+                    <img src="https://postimg.cc/tsrjkkkL" alt="212 VIP">
+                    <div class="product-name">212 VIP</div>
+                    <div class="product-price">$33.999</div>
+                    <button onclick="addToOrder('212 VIP', 33999)">Agregar al Pedido</button>
+                </div>
+                <div class="product-card">
+                    <img src="https://postimg.cc/94rjn9g6" alt="My Way">
+                    <div class="product-name">My Way</div>
+                    <div class="product-price">$37.999</div>
+                    <button onclick="addToOrder('My Way', 37999)">Agregar al Pedido</button>
+                </div>
+                <div class="product-card">
+                    <img src="https://postimg.cc/dLjvkwTX" alt="Scandal Intense">
+                    <div class="product-name">Scandal Intense</div>
+                    <div class="product-price">$37.999</div>
+                    <button onclick="addToOrder('Scandal Intense', 37999)">Agregar al Pedido</button>
+                </div>
+                <div class="product-card">
+                    <img src="https://postimg.cc/21jYnMQn" alt="Divine">
+                    <div class="product-name">Divine</div>
+                    <div class="product-price">$40.999</div>
+                    <button onclick="addToOrder('Divine', 40999)">Agregar al Pedido</button>
+                </div>
+                <div class="product-card">
+                    <img src="https://postimg.cc/HJVChMPV" alt="Good Girl">
+                    <div class="product-name">Good Girl</div>
+                    <div class="product-price">$38.999</div>
+                    <button onclick="addToOrder('Good Girl', 38999)">Agregar al Pedido</button>
+                </div>
+                <div class="product-card">
+                    <img src="https://postimg.cc/9DX2yKdN" alt="Herrera for Woman">
+                    <div class="product-name">Herrera for Woman</div>
+                    <div class="product-price">$33.999</div>
+                    <button onclick="addToOrder('Herrera for Woman', 33999)">Agregar al Pedido</button>
+                </div>
+            </div>
+        </section>
+
+        <section id="contact">
+            <h2>Contacto</h2>
+            <p>Conéctate con nosotros para más información.</p>
+            <a href="https://wa.me/1234567890" target="_blank">WhatsApp</a> <!-- Reemplaza con tu número real -->
+            <a href="https://instagram.com/Scar_Elixir4.7" target="_blank">Instagram</a>
+        </section>
+
+        <section id="order-form">
+            <h2>Realizar Pedido</h2>
+            <form id="orderForm">
+                <label for="name">Nombre:</label>
+                <input type="text" id="name" name="name" required>
+
+                <label for="email">Email:</label>
+                <input type="email" id="email" name="email" required>
+
+                <label for="phone">Teléfono:</label>
+                <input type="tel" id="phone" name="phone" required>
+
+                <label for="address">Dirección de Envío:</label>
+                <textarea id="address" name="address" required></textarea>
+
+                <label for="products">Productos Seleccionados:</label>
+                <textarea id="products" name="products" readonly></textarea>
+
+                <label for="total">Total:</label>
+                <input type="text" id="total" name="total" readonly>
+
+                <button type="submit">Enviar Pedido</button>
+            </form>
+        </section>
+    </main>
+
+    <div class="quick-buttons">
+        <button onclick="scrollToSection('contact')">Contacto</button>
+        <button onclick="scrollToSection('order-form')">Pedidos</button>
+    </div>
+
+    <script>
+        let orderItems = [];
+        let total = 0;
+
+        function addToOrder(productName, price) {
+            orderItems.push({ name: productName, price: price });
+            total += price;
+            updateOrderForm();
+            alert(`${productName} agregado al pedido.`);
+        }
+
+        function updateOrderForm() {
+            const productsTextarea = document.getElementById('products');
+            const totalInput = document.getElementById('total');
+            productsTextarea.value = orderItems.map(item => `${item.name} - $${item.price}`).join('\n');
+            totalInput.value = `$${total}`;
+        }
+
+        function scrollToSection(sectionId) {
+            const section = document.getElementById(sectionId);
+            section.scrollIntoView({ behavior: 'smooth' });
+        }
+
+        document.getElementById('orderForm').addEventListener('submit', function(event) {
+            event.preventDefault();
+            const formData = new FormData(this);
+            const subject = 'Nuevo Pedido de Perfumerie';
+            const body = `Nombre: ${formData.get('name')}\nEmail: ${formData.get('email')}\nTeléfono: ${formData.get('phone')}\nDirección: ${formData.get('address')}\nProductos:\n${formData.get('products')}\nTotal: ${formData.get('total')}`;
+            const mailtoLink = `mailto:monoseuru@gmail.com?subject=${encodeURIComponent(subject)}&body=${encodeURIComponent(body)}`;
+            window.location.href = mailtoLink;
+        });
+    </script>
+</body>
+</html>
